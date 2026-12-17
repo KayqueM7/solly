@@ -342,14 +342,14 @@ h1 {
 
 .escolha { padding: 1rem clamp(1rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2rem); }
 
-.escolha-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; }
+.escolha-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 0.5rem; min-height: 3.25rem; margin-bottom: 0.25rem; }
 
 .voltar {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   min-height: 3.25rem;
-  padding: 0 1.1rem 0 0.75rem;
+  padding: 0 0.95rem 0 0.55rem;
   border: 3px solid currentColor;
   border-radius: 99rem;
   background: transparent;
@@ -360,6 +360,11 @@ h1 {
 }
 
 .voltar svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: currentColor; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+
+@container pagina (max-width: 24rem) {
+  .voltar { padding-inline: 0.9rem; }
+  .voltar svg { display: none; }
+}
 
 .passo { gap: 0.65rem; }
 .passo h2 { justify-self: start; margin-bottom: 0.35rem; font-size: var(--titulo-3); line-height: 1.2; }
@@ -429,11 +434,11 @@ h1 {
 
 /* Cena e pergunta lado a lado */
 @container pagina (min-width: 46rem) {
-  .palco { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
+  .palco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: end; }
   .palco-cena { align-self: end; padding: 1.5rem 0 0 1.5rem; border-bottom: 0; }
   .palco .cena { height: auto; max-height: none; min-height: 0; }
-  .escolha { align-self: center; }
-  html:not(.js) .palco { grid-template-columns: 1fr; }
+  .escolha { align-self: center; padding-inline: clamp(1.5rem, 3vw, 2.25rem); }
+  html:not(.js) .palco { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Cada linha começa com um desenho */
@@ -484,6 +489,10 @@ h1 {
   .voz--voce > p { margin: 0; }
   .voz--voce > p + p { margin-top: 2.25em; }
   .voz-espelho { width: min(22vw, 19rem); margin: auto auto 0 8%; padding-top: 2rem; }
+  .voz--familia { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+  .voz--familia h2 { grid-column: auto; }
+  .voz--familia > div { padding-bottom: 0; }
+  .voz--familia picture { justify-self: center; width: min(78%, 30rem); margin: 2.25rem 0 -16%; }
 }
 
 /* ---------- Passos ---------- */
