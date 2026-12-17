@@ -145,9 +145,12 @@ a { color: inherit; }
   .so-largo { display: none; }
 }
 
-/* Em celular estreito o texto do botão precisa da largura toda */
-@media (max-width: 25rem) {
+/* Em celular o texto do botão precisa da largura toda */
+@media (max-width: 30rem) {
   main .botao { width: 100%; padding-inline: 1rem; }
+}
+
+@media (max-width: 25rem) {
   main .botao svg { display: none; }
   .topo { gap: 0.75rem; }
   .botao--topo { gap: 0.6rem; padding-inline: 1rem; }
@@ -332,8 +335,11 @@ legend {
   vertical-align: baseline;
 }
 
-@media (max-width: 22rem) {
+/* Telas muito estreitas */
+@media (max-width: 23rem) {
   :root { --margem: 1.25rem; }
+  .opcao span { gap: 0.75rem; padding-inline: 0.9rem 0.5rem; }
+  .opcao span::after { left: 1.5rem; }
   .junto { white-space: normal; }
   .lacuna.cheia { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 }
